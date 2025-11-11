@@ -1,0 +1,466 @@
+---
+---
+
+<div class="filters" id="filters">
+  <div class="container">
+    <div class="filters-content">
+      <div class="search-wrapper">
+        <label for="search" class="sr-only">Поиск по названию</label>
+        <input 
+          type="text" 
+          id="search" 
+          placeholder="Поиск по названию..." 
+          class="search-input"
+          aria-label="Поиск по названию"
+        />
+        <div class="search-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+        </div>
+      </div>
+      
+      <div class="filter-groups">
+        <div class="filter-group">
+          <label for="type-filter" class="filter-label">Тип:</label>
+          <select id="type-filter" class="filter-select" aria-label="Фильтр по типу контента">
+            <option value="all">Все</option>
+            <option value="serial">Сериалы</option>
+            <option value="movie">Фильмы</option>
+          </select>
+        </div>
+        
+        <div class="filter-group">
+          <label for="rating-filter" class="filter-label">Рейтинг:</label>
+          <select id="rating-filter" class="filter-select" aria-label="Фильтр по рейтингу">
+            <option value="all">Любой</option>
+            <option value="8">8.0+</option>
+            <option value="7">7.0+</option>
+            <option value="6">6.0+</option>
+          </select>
+        </div>
+        
+        <button type="button" class="clear-filters" id="clear-filters">
+          Сбросить
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .filters {
+    background: var(--bg-secondary);
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 80px;
+    z-index: 90;
+    backdrop-filter: blur(8px);
+  }
+
+  .filters-content {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .search-wrapper {
+    position: relative;
+    flex: 1;
+    max-width: 400px;
+    min-width: 280px;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 0.875rem 1rem 0.875rem 3rem;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    font-size: 1rem;
+    transition: all 0.2s ease;
+  }
+
+  .search-input::placeholder {
+    color: var(--text-secondary);
+  }
+
+  .search-input:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+    background: var(--bg-primary);
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-secondary);
+    pointer-events: none;
+  }
+
+  .filter-groups {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .filter-group {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .filter-label {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+
+  .filter-select {
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    font-size: 0.875rem;
+    min-width: 120px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+
+  .filter-select:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+  }
+
+  .filter-select option {
+    background: var(--bg-card);
+    color: var(--text-primary);
+  }
+
+  .clear-filters {
+    padding: 0.75rem 1.5rem;
+    background: rgba(213, 43, 30, 0.1);
+    color: var(--accent-red);
+    border: 1px solid rgba(213, 43, 30, 0.3);
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .clear-filters:hover {
+    background: rgba(213, 43, 30, 0.2);
+    border-color: var(--accent-red);
+  }
+
+  @media (max-width: 768px) {
+    .filters {
+      top: 70px;
+      padding: 1rem 0;
+    }
+    
+    .filters-content {
+      flex-direction: column;
+      gap: 1rem;
+      align-items: stretch;
+    }
+    
+    .search-wrapper {
+      max-width: none;
+      min-width: auto;
+    }
+    
+    .filter-groups {
+      justify-content: center;
+      gap: 1rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .filter-groups {
+      flex-direction: column;
+      gap: 0.75rem;
+      width: 100%;
+    }
+    
+    .filter-group {
+      width: 100%;
+      justify-content: space-between;
+    }
+    
+    .filter-select {
+      min-width: 140px;
+    }
+    
+    .clear-filters {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  .no-results {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 4rem 2rem;
+  }
+
+  .no-results-content {
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 3rem 2rem;
+    border: 2px solid var(--border);
+  }
+
+  .no-results-content h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+  }
+
+  .no-results-content p {
+    font-size: 1rem;
+    color: var(--text-secondary);
+  }
+</style>
+
+<script>
+  class ContentFilters {
+    constructor() {
+      this.searchInput = document.getElementById('search') as HTMLInputElement;
+      this.typeFilter = document.getElementById('type-filter') as HTMLSelectElement;
+      this.ratingFilter = document.getElementById('rating-filter') as HTMLSelectElement;
+      this.clearButton = document.getElementById('clear-filters') as HTMLButtonElement;
+      this.contentGrid = document.getElementById('content-grid') as HTMLElement;
+      
+      this.allItems = [];
+      this.currentPage = 1;
+      this.itemsPerPage = 16;
+      
+      this.init();
+    }
+    
+    init() {
+      // Сохраняем все элементы при загрузке
+      if (this.contentGrid) {
+        this.allItems = Array.from(this.contentGrid.children);
+        // Изначально показываем только первые 16 элементов
+        this.allItems.forEach((item: Element, index: number) => {
+          (item as HTMLElement).style.display = index < this.itemsPerPage ? 'block' : 'none';
+        });
+        // Обновляем пагинацию для всех элементов
+        this.updatePagination(this.allItems.length);
+      }
+      
+      // Добавляем обработчики событий
+      this.searchInput?.addEventListener('input', this.debounce(() => {
+        this.currentPage = 1;
+        this.filterContent();
+      }, 300));
+      this.typeFilter?.addEventListener('change', () => {
+        this.currentPage = 1;
+        this.filterContent();
+      });
+      this.ratingFilter?.addEventListener('change', () => {
+        this.currentPage = 1;
+        this.filterContent();
+      });
+      this.clearButton?.addEventListener('click', () => this.clearFilters());
+    }
+    
+    debounce(func: Function, wait: number) {
+      let timeout: NodeJS.Timeout;
+      return function executedFunction(...args: any[]) {
+        const later = () => {
+          clearTimeout(timeout);
+          func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+      };
+    }
+    
+    filterContent() {
+      if (!this.contentGrid || this.allItems.length === 0) return;
+      
+      const searchTerm = this.searchInput?.value.toLowerCase() || '';
+      const typeFilter = this.typeFilter?.value || 'all';
+      const ratingFilter = this.ratingFilter?.value || 'all';
+      
+      const filteredItems = this.allItems.filter((item: Element) => {
+        const card = item as HTMLElement;
+        
+        // Поиск по названию
+        const title = card.querySelector('.card-title')?.textContent?.toLowerCase() || '';
+        const originalTitle = card.querySelector('.card-original-title')?.textContent?.toLowerCase() || '';
+        const matchesSearch = !searchTerm || title.includes(searchTerm) || originalTitle.includes(searchTerm);
+        
+        // Фильтр по типу
+        const itemType = card.querySelector('.card-type')?.getAttribute('data-type') || '';
+        const matchesType = typeFilter === 'all' || itemType === typeFilter;
+        
+        // Фильтр по рейтингу
+        const kpRatingText = card.querySelector('.rating.kp .rating-value')?.textContent || '0';
+        const kpRating = parseFloat(kpRatingText);
+        const minRating = ratingFilter === 'all' ? 0 : parseFloat(ratingFilter);
+        const matchesRating = kpRating >= minRating;
+        
+        return matchesSearch && matchesType && matchesRating;
+      });
+      
+      // Скрываем все элементы
+      this.allItems.forEach((item: Element) => {
+        (item as HTMLElement).style.display = 'none';
+      });
+      
+      // Показываем отфильтрованные элементы с пагинацией
+      const totalPages = Math.ceil(filteredItems.length / this.itemsPerPage);
+      
+      // Проверяем, что текущая страница не превышает общее количество страниц
+      if (this.currentPage > totalPages && totalPages > 0) {
+        this.currentPage = totalPages;
+      }
+      
+      const startIndex = (this.currentPage - 1) * this.itemsPerPage;
+      const endIndex = startIndex + this.itemsPerPage;
+      const pageItems = filteredItems.slice(startIndex, endIndex);
+      
+      pageItems.forEach((item: Element) => {
+        (item as HTMLElement).style.display = 'block';
+      });
+      
+      // Обновляем пагинацию
+      this.updatePagination(filteredItems.length);
+      
+      // Показываем сообщение, если нет результатов
+      this.showNoResults(filteredItems.length === 0);
+    }
+    
+    updatePagination(totalItems: number) {
+      const totalPages = Math.ceil(totalItems / this.itemsPerPage);
+      const paginationElement = document.querySelector('.pagination') as HTMLElement;
+      
+      if (!paginationElement) return;
+      
+      if (totalPages <= 1) {
+        paginationElement.style.display = 'none';
+        return;
+      }
+      
+      paginationElement.style.display = 'flex';
+      
+      // Обновляем информацию о пагинации
+      const currentPageEl = paginationElement.querySelector('.current-page') as HTMLElement;
+      const totalPagesEl = paginationElement.querySelector('.total-pages') as HTMLElement;
+      
+      if (currentPageEl) {
+        currentPageEl.textContent = String(this.currentPage);
+      }
+      
+      if (totalPagesEl) {
+        totalPagesEl.textContent = String(totalPages);
+      }
+      
+      // Обновляем состояние кнопок
+      const prevButton = paginationElement.querySelector('.pagination-prev') as HTMLButtonElement;
+      const nextButton = paginationElement.querySelector('.pagination-next') as HTMLButtonElement;
+      
+      if (prevButton) {
+        prevButton.disabled = this.currentPage <= 1;
+      }
+      
+      if (nextButton) {
+        nextButton.disabled = this.currentPage >= totalPages;
+      }
+    }
+    
+    showNoResults(show: boolean) {
+      let noResultsElement = document.querySelector('.no-results') as HTMLElement;
+      
+      if (show && !noResultsElement) {
+        noResultsElement = document.createElement('div');
+        noResultsElement.className = 'no-results';
+        noResultsElement.innerHTML = `
+          <div class="no-results-content">
+            <h3>Ничего не найдено</h3>
+            <p>Попробуйте изменить параметры поиска</p>
+          </div>
+        `;
+        this.contentGrid?.appendChild(noResultsElement);
+      } else if (!show && noResultsElement) {
+        noResultsElement.remove();
+      }
+    }
+    
+    clearFilters() {
+      if (this.searchInput) this.searchInput.value = '';
+      if (this.typeFilter) this.typeFilter.value = 'all';
+      if (this.ratingFilter) this.ratingFilter.value = 'all';
+      
+      this.currentPage = 1;
+      this.filterContent();
+    }
+    
+    changePage(direction: number) {
+      // Получаем текущие отфильтрованные элементы для расчета страниц
+      const searchTerm = this.searchInput?.value.toLowerCase() || '';
+      const typeFilter = this.typeFilter?.value || 'all';
+      const ratingFilter = this.ratingFilter?.value || 'all';
+      
+      const filteredItems = this.allItems.filter((item: Element) => {
+        const card = item as HTMLElement;
+        const title = card.querySelector('.card-title')?.textContent?.toLowerCase() || '';
+        const originalTitle = card.querySelector('.card-original-title')?.textContent?.toLowerCase() || '';
+        const matchesSearch = !searchTerm || title.includes(searchTerm) || originalTitle.includes(searchTerm);
+        const itemType = card.querySelector('.card-type')?.getAttribute('data-type') || '';
+        const matchesType = typeFilter === 'all' || itemType === typeFilter;
+        const kpRatingText = card.querySelector('.rating.kp .rating-value')?.textContent || '0';
+        const kpRating = parseFloat(kpRatingText);
+        const minRating = ratingFilter === 'all' ? 0 : parseFloat(ratingFilter);
+        const matchesRating = kpRating >= minRating;
+        return matchesSearch && matchesType && matchesRating;
+      });
+      
+      const totalPages = Math.ceil(filteredItems.length / this.itemsPerPage);
+      
+      this.currentPage += direction;
+      if (this.currentPage < 1) {
+        this.currentPage = 1;
+      } else if (this.currentPage > totalPages && totalPages > 0) {
+        this.currentPage = totalPages;
+      }
+      
+      this.filterContent();
+      
+      // Плавная прокрутка к началу каталога
+      const catalogSection = document.getElementById('catalog');
+      if (catalogSection) {
+        catalogSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }
+  
+  // Инициализируем фильтры после загрузки DOM
+  document.addEventListener('DOMContentLoaded', () => {
+    const filters = new ContentFilters();
+    
+    // Добавляем обработчики для кнопок пагинации
+    const prevButton = document.querySelector('.pagination-prev') as HTMLButtonElement;
+    const nextButton = document.querySelector('.pagination-next') as HTMLButtonElement;
+    
+    prevButton?.addEventListener('click', () => filters.changePage(-1));
+    nextButton?.addEventListener('click', () => filters.changePage(1));
+  });
+</script>

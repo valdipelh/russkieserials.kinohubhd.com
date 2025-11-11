@@ -1,0 +1,266 @@
+---
+interface Props {
+  name?: string;
+  ru_title?: string;
+  ename?: string;
+  origin_title?: string;
+  url: string;
+  poster: string;
+  kp_rating: string;
+  imdb_rating: string;
+  type: 'serial' | 'movie';
+  about?: string;
+  overview?: string;
+}
+
+const { 
+  name, 
+  ru_title, 
+  ename, 
+  origin_title, 
+  url, 
+  poster, 
+  kp_rating, 
+  imdb_rating, 
+  type,
+  about,
+  overview 
+} = Astro.props;
+
+const title = name || ru_title;
+const originalTitle = ename || origin_title;
+const description = about || overview;
+const typeLabel = type === 'serial' ? 'Сериал' : 'Фильм';
+---
+
+<article class="card" itemscope itemtype={type === 'movie' ? 'https://schema.org/Movie' : 'https://schema.org/TVSeries'}>
+  <a href={url} class="card-link" aria-label={`Смотреть ${typeLabel.toLowerCase()} ${title}`}>
+    <div class="card-image">
+      <img 
+        src={poster} 
+        alt={`Постер ${typeLabel.toLowerCase()}а ${title}`}
+        loading="lazy"
+        itemprop="image"
+      />
+      <div class="card-overlay">
+        <div class="play-icon" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+    
+    <div class="card-content">
+      <div class="card-header">
+        <h3 class="card-title" itemprop="name">{title}</h3>
+        {originalTitle && originalTitle !== title && (
+          <p class="card-original-title">{originalTitle}</p>
+        )}
+      </div>
+      
+      <div class="card-ratings">
+        <div class="rating kp" title={`Рейтинг КиноПоиск: ${kp_rating}`}>
+          <span class="rating-label">КП</span>
+          <span class="rating-value" itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
+            <meta itemprop="ratingSystem" content="10" />
+            <span itemprop="ratingValue">{kp_rating}</span>
+          </span>
+        </div>
+        <div class="rating imdb" title={`Рейтинг IMDb: ${imdb_rating}`}>
+          <span class="rating-label">IMDb</span>
+          <span class="rating-value">{imdb_rating}</span>
+        </div>
+      </div>
+      
+      <div class="card-footer">
+        <span class="card-type" data-type={type}>{typeLabel}</span>
+      </div>
+    </div>
+  </a>
+</article>
+
+<style>
+  .card {
+    background: var(--bg-card);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    position: relative;
+  }
+
+  .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    border-color: rgba(37, 99, 235, 0.3);
+  }
+
+  .card-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    height: 100%;
+  }
+
+  .card-image {
+    position: relative;
+    aspect-ratio: 2/3;
+    overflow: hidden;
+  }
+
+  .card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  .card:hover .card-image img {
+    transform: scale(1.05);
+  }
+
+  .card-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .card:hover .card-overlay {
+    opacity: 1;
+  }
+
+  .play-icon {
+    color: white;
+    background: rgba(37, 99, 235, 0.9);
+    border-radius: 50%;
+    padding: 1rem;
+    transform: scale(0.8);
+    transition: transform 0.3s ease;
+  }
+
+  .card:hover .play-icon {
+    transform: scale(1);
+  }
+
+  .card-content {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-height: 140px;
+  }
+
+  .card-header {
+    flex: 1;
+  }
+
+  .card-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+    color: var(--text-primary);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-original-title {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    font-weight: 400;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-ratings {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  .rating {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.375rem 0.75rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .rating.kp {
+    background: rgba(255, 107, 0, 0.15);
+    color: var(--rating-kp);
+    border: 1px solid rgba(255, 107, 0, 0.2);
+  }
+
+  .rating.imdb {
+    background: rgba(245, 197, 24, 0.15);
+    color: var(--rating-imdb);
+    border: 1px solid rgba(245, 197, 24, 0.2);
+  }
+
+  .rating-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+  }
+
+  .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .card-type {
+    padding: 0.25rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .card-type[data-type="serial"] {
+    background: rgba(37, 99, 235, 0.15);
+    color: var(--accent-primary);
+    border: 1px solid rgba(37, 99, 235, 0.2);
+  }
+
+  .card-type[data-type="movie"] {
+    background: rgba(213, 43, 30, 0.15);
+    color: var(--accent-red);
+    border: 1px solid rgba(213, 43, 30, 0.2);
+  }
+
+  @media (max-width: 480px) {
+    .card-content {
+      padding: 1rem;
+      min-height: 120px;
+    }
+    
+    .card-title {
+      font-size: 1rem;
+    }
+    
+    .card-ratings {
+      gap: 0.5rem;
+    }
+    
+    .rating {
+      padding: 0.25rem 0.5rem;
+      font-size: 0.8rem;
+    }
+  }
+</style>

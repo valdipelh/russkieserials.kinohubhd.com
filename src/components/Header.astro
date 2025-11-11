@@ -1,0 +1,171 @@
+---
+import { Icon } from 'astro-icon/components';
+---
+
+<header class="header">
+  <div class="container">
+    <div class="header-content">
+      <a href="/" class="logo" aria-label="RusskieSerials.ru - Главная страница">
+        <div class="logo-flag">
+          <div class="flag-stripe white"></div>
+          <div class="flag-stripe blue"></div>
+          <div class="flag-stripe red"></div>
+        </div>
+        <div class="logo-text">
+          <span class="logo-main">RusskieSerials</span>
+          <span class="logo-domain">.ru</span>
+        </div>
+      </a>
+      
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="/" class="nav-link">Главная</a>
+        <a href="#serials" class="nav-link">Сериалы</a>
+        <a href="#movies" class="nav-link">Фильмы</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10, 14, 23, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 0;
+    transition: all 0.3s ease;
+  }
+
+  .header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    transition: transform 0.2s ease;
+  }
+
+  .logo:hover {
+    transform: scale(1.02);
+  }
+
+  .logo-flag {
+    width: 40px;
+    height: 30px;
+    display: flex;
+    flex-direction: column;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  .flag-stripe {
+    height: 33.333%;
+  }
+
+  .flag-stripe.white {
+    background: #FFFFFF;
+  }
+
+  .flag-stripe.blue {
+    background: var(--accent-blue);
+  }
+
+  .flag-stripe.red {
+    background: var(--accent-red);
+  }
+
+  .logo-text {
+    display: flex;
+    align-items: baseline;
+    gap: 0.125rem;
+  }
+
+  .logo-main {
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-red));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.02em;
+  }
+
+  .logo-domain {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .nav-link {
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: color 0.2s ease;
+    position: relative;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-red));
+    transition: width 0.3s ease;
+  }
+
+  .nav-link:hover {
+    color: var(--text-primary);
+  }
+
+  .nav-link:hover::after {
+    width: 100%;
+  }
+
+  @media (max-width: 768px) {
+    .logo-main {
+      font-size: 1.25rem;
+    }
+    
+    .logo-domain {
+      font-size: 1rem;
+    }
+    
+    .nav {
+      gap: 1rem;
+    }
+    
+    .nav-link {
+      font-size: 0.9rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .header {
+      padding: 0.75rem 0;
+    }
+    
+    .logo-flag {
+      width: 32px;
+      height: 24px;
+    }
+    
+    .nav {
+      display: none;
+    }
+  }
+</style>

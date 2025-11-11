@@ -1,0 +1,190 @@
+---
+interface Props {
+  currentPage?: number;
+  totalPages?: number;
+}
+
+const { currentPage = 1, totalPages = 1 } = Astro.props;
+const showPagination = totalPages > 1;
+---
+
+{showPagination && (
+  <div class="pagination" role="navigation" aria-label="Навигация по страницам">
+    <button 
+      type="button" 
+      class="pagination-btn pagination-prev" 
+      disabled={currentPage <= 1}
+      aria-label="Предыдущая страница"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="15,18 9,12 15,6"></polyline>
+      </svg>
+      <span class="btn-text">Назад</span>
+    </button>
+    
+    <div class="page-info" aria-live="polite">
+      <span class="current-page">{currentPage}</span>
+      <span class="separator">из</span>
+      <span class="total-pages">{totalPages}</span>
+    </div>
+    
+    <button 
+      type="button" 
+      class="pagination-btn pagination-next" 
+      disabled={currentPage >= totalPages}
+      aria-label="Следующая страница"
+    >
+      <span class="btn-text">Далее</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="9,18 15,12 9,6"></polyline>
+      </svg>
+    </button>
+  </div>
+)}
+
+<style>
+  .pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 2rem 0;
+    margin-top: 2rem;
+  }
+
+  .pagination-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1.5rem;
+    background: var(--bg-card);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 120px;
+    justify-content: center;
+  }
+
+  .pagination-btn:hover:not(:disabled) {
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(37, 99, 235, 0.3);
+  }
+
+  .pagination-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: var(--bg-secondary);
+    border-color: var(--border);
+  }
+
+  .pagination-btn svg {
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+  }
+
+  .pagination-btn:hover:not(:disabled) svg {
+    transform: scale(1.1);
+  }
+
+  .page-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--bg-card);
+    padding: 0.875rem 1.5rem;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    font-weight: 600;
+    color: var(--text-primary);
+    min-width: 100px;
+    justify-content: center;
+  }
+
+  .current-page {
+    color: var(--accent-primary);
+    font-weight: 700;
+  }
+
+  .separator {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+  }
+
+  .total-pages {
+    color: var(--text-secondary);
+  }
+
+  @media (max-width: 768px) {
+    .pagination {
+      gap: 1rem;
+      padding: 1.5rem 0;
+    }
+    
+    .pagination-btn {
+      padding: 0.75rem 1.25rem;
+      min-width: 100px;
+      font-size: 0.875rem;
+    }
+    
+    .btn-text {
+      display: none;
+    }
+    
+    .pagination-btn {
+      min-width: 60px;
+    }
+    
+    .page-info {
+      padding: 0.75rem 1rem;
+      font-size: 0.875rem;
+      min-width: 80px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .pagination {
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    
+    .pagination-btn {
+      flex: 1;
+      min-width: auto;
+    }
+    
+    .page-info {
+      order: -1;
+      width: 100%;
+      margin-bottom: 0.5rem;
+    }
+  }
+
+  /* Accessibility enhancements */
+  @media (prefers-reduced-motion: reduce) {
+    .pagination-btn,
+    .pagination-btn svg {
+      transition: none;
+    }
+    
+    .pagination-btn:hover:not(:disabled) {
+      transform: none;
+    }
+  }
+
+  /* High contrast mode support */
+  @media (prefers-contrast: high) {
+    .pagination-btn {
+      border-width: 3px;
+    }
+    
+    .pagination-btn:hover:not(:disabled) {
+      border-color: currentColor;
+    }
+  }
+</style>

@@ -1,0 +1,202 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import ContentSection from '../components/ContentSection.astro';
+import ContentCard from '../components/ContentCard.astro';
+import Filters from '../components/Filters.astro';
+import Pagination from '../components/Pagination.astro';
+import { getContentData, getAllContent, getPopularSerials, getBestMovies } from '../utils/content';
+
+// Получаем данные на этапе сборки
+const data = await getContentData(Astro.url.origin);
+const allContent = getAllContent(data);
+const popularSerials = getPopularSerials(data, 6);
+const bestMovies = getBestMovies(data, 6);
+---
+
+<Layout 
+  title="RusskieSerials.ru - Каталог русских сериалов и фильмов онлайн"
+  description="Лучшие российские сериалы и фильмы с рейтингами КиноПоиска и IMDb. Смотреть онлайн бесплатно на SeriesLab."
+>
+  <Header />
+  
+  <main>
+    <Hero />
+    
+    <!-- Популярные сериалы -->
+    <ContentSection 
+      title="Популярные сериалы"
+      items={popularSerials}
+      showMore={true}
+      id="popular"
+    />
+    
+    <!-- Лучшие фильмы -->
+    <ContentSection 
+      title="Лучшие фильмы"
+      items={bestMovies}
+      showMore={true}
+      id="best-movies"
+    />
+    
+    <!-- Полный каталог с фильтрами -->
+    <section class="catalog-section section" id="catalog">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Каталог</h2>
+          <div class="catalog-stats">
+            <span class="stat-item">
+              <strong>{data.serials.length}</strong> сериалов
+            </span>
+            <span class="stat-item">
+              <strong>{data.movies.length}</strong> фильмов
+            </span>
+          </div>
+        </div>
+        
+        <Filters />
+        
+        <div class="content-grid grid grid-4" id="content-grid">
+          {allContent.map((item, index) => (
+            <ContentCard
+              name={item.name}
+              ru_title={item.ru_title}
+              ename={item.ename}
+              origin_title={item.origin_title}
+              url={item.url}
+              poster={item.poster}
+              kp_rating={item.kp_rating}
+              imdb_rating={item.imdb_rating}
+              type={item.type}
+              about={item.about}
+              overview={item.overview}
+              data-index={index}
+            />
+          ))}
+        </div>
+        
+        <Pagination currentPage={1} totalPages={Math.ceil(allContent.length / 16)} />
+      </div>
+    </section>
+  </main>
+  
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-info">
+          <p>&copy; 2024 RusskieSerials.ru</p>
+          <p>Каталог русских сериалов и фильмов</p>
+        </div>
+        <div class="footer-links">
+          <a href="https://serieslab.ru" target="_blank" rel="noopener noreferrer">
+            SeriesLab.ru - Смотреть онлайн
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</Layout>
+
+<style>
+  .catalog-section {
+    background: var(--bg-secondary);
+    margin-top: 2rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 700;
+    color: var(--text-primary);
+    position: relative;
+  }
+
+  .section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-red));
+    border-radius: 2px;
+  }
+
+  .catalog-stats {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .stat-item {
+    color: var(--text-secondary);
+    font-size: 1rem;
+  }
+
+  .stat-item strong {
+    color: var(--accent-primary);
+    font-weight: 700;
+  }
+
+  .footer {
+    background: var(--bg-primary);
+    border-top: 1px solid var(--border);
+    padding: 2rem 0;
+    margin-top: 4rem;
+  }
+
+  .footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-info p {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    margin: 0.25rem 0;
+  }
+
+  .footer-links a {
+    color: var(--accent-primary);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .footer-links a:hover {
+    color: var(--accent-blue);
+  }
+
+  @media (max-width: 768px) {
+    .section-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    
+    .catalog-stats {
+      gap: 1rem;
+    }
+    
+    .footer-content {
+      flex-direction: column;
+      gap: 1rem;
+      text-align: center;
+    }
+  }
+</style>
+
+<script>
+  // Импортируем логику фильтров
+  import '../components/Filters.astro';
+</script>
+</Layout>

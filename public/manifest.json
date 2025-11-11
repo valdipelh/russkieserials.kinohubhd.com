@@ -1,0 +1,26 @@
+{
+  "name": "RusskieSerials.ru - Каталог русских сериалов и фильмов",
+  "short_name": "RusskieSerials",
+  "description": "Каталог лучших российских сериалов и фильмов с рейтингами КиноПоиска и IMDb",
+  "icons": [
+    {
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "theme_color": "#2563EB",
+  "background_color": "#0A0E17",
+  "display": "standalone",
+  "start_url": "/",
+  "scope": "/",
+  "orientation": "portrait-primary",
+  "lang": "ru"
+}
