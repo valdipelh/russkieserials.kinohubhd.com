@@ -1,4 +1,4 @@
-# RusskieSerials.ru
+# russkieserials.kinohubhd.com
 
 Каталог русских сериалов и фильмов с рейтингами КиноПоиска и IMDb. Сайт построен на Astro и предоставляет удобный поиск и фильтрацию контента.
 
@@ -111,5 +111,5 @@
 
 ## 🔗 Ссылки
 
-- [SeriesLab.ru](https://serieslab.ru) - платформа для просмотра контента
+- [serialspace.cc](https://serialspace.cc) - платформа для просмотра контента
 - [Astro Documentation](https://docs.astro.build) - документация Astro
